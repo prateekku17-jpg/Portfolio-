@@ -3,72 +3,47 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TORVEX Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10101a;color:#fff;font-family:Arial,sans-serif}
-header{height:58px;background:#191927;border-bottom:1px solid #34344b;
-display:flex;align-items:center;justify-content:space-between;padding:0 14px}
-.logo{font-size:20px;font-weight:bold;color:#bd96ff}
-.logo span{color:white;font-size:11px}
-button,.filebtn{background:#302943;border:1px solid #51436b;color:white;
-padding:10px 12px;border-radius:8px;cursor:pointer;font-size:12px}
-button:hover,.filebtn:hover{background:#7149b5}
-.primary{background:#7545bd}
-input,textarea,select{width:100%;background:#222234;color:white;
-border:1px solid #41415b;border-radius:7px;padding:10px;margin-top:6px}
-textarea{resize:vertical;min-height:95px;font-family:Arial;line-height:1.5}
-label{font-size:12px;color:#c7b7e8;display:block;margin-top:14px}
-.layout{display:grid;grid-template-columns:245px minmax(0,1fr) 270px;
-height:calc(100vh - 58px)}
-.panel{background:#191927;padding:12px;overflow-y:auto}
-.left{border-right:1px solid #34344b}
-.right{border-left:1px solid #34344b}
-h3{font-size:12px;letter-spacing:1px;color:#bd96ff;margin:12px 0 7px}
-.muted{font-size:11px;color:#a6a6bc;line-height:1.5}
-#assets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
-.asset{background:#27273a;border:1px solid #45455d;border-radius:7px;
-padding:5px;cursor:pointer;min-width:0}
-.asset.selected{border:2px solid #b38aff}
+body{margin:0;background:#11111c;color:#fff;font-family:Arial,sans-serif}
+header{padding:15px 18px;background:#1b1b2b;border-bottom:1px solid #38384d;
+display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:22px;font-weight:bold;color:#b991ff}
+.logo span{color:white;font-size:12px}
+button{border:0;border-radius:8px;padding:11px 15px;
+background:#7045b8;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1150px;margin:auto;padding:16px;display:grid;gap:15px}
+.card{background:#1b1b2b;border:1px solid #38384d;border-radius:13px;padding:15px}
+h2{font-size:16px;margin:0 0 12px;color:#c6a6ff}
+p{font-size:12px;color:#aaaabd;line-height:1.5}
+.upload{border:2px dashed #7656a9;border-radius:10px;padding:20px;
+text-align:center;cursor:pointer;color:#c8aaff}
+.upload input{display:none}
+#assets{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.asset{width:95px;background:#29293c;border:1px solid #484862;
+padding:6px;border-radius:8px;overflow:hidden}
 .asset img{width:100%;height:65px;object-fit:contain}
-.asset div{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#center{min-width:0;display:flex;flex-direction:column}
-.toolbar{padding:8px;background:#191927;display:flex;gap:5px;flex-wrap:wrap}
-#stage{flex:1;min-height:220px;display:flex;align-items:center;
-justify-content:center;background:#10101a;padding:8px}
-#scene{width:100%;height:100%;max-height:100%;object-fit:contain;
-background:#20202c;touch-action:none}
-#sceneWrap{position:relative;width:100%;height:100%;min-height:0}
-#scene{position:absolute;inset:0}
-#help{padding:8px 12px;background:#191927;color:#aaaabd;font-size:11px}
-#objects{display:flex;flex-direction:column;gap:5px}
-.objectRow{padding:8px;background:#28283b;border-radius:6px;
-font-size:11px;cursor:pointer;display:flex;justify-content:space-between}
-.objectRow.active{outline:1px solid #b38aff}
-.row{display:flex;gap:5px}
-.row>*{flex:1}
-#log{font-size:11px;color:#bca2ee;min-height:20px;margin-top:7px}
-#playOverlay{display:none;position:fixed;inset:0;background:#08080fee;
-z-index:5;align-items:center;justify-content:center;padding:12px}
-#playBox{width:min(950px,100%);height:min(650px,95vh);
-background:#191927;border:1px solid #67518c;border-radius:12px;
-padding:10px;display:flex;flex-direction:column;gap:8px}
-#gameCanvas{width:100%;flex:1;min-height:0;background:#252536;
-object-fit:contain;touch-action:none}
-@media(max-width:850px){
-.layout{grid-template-columns:145px minmax(0,1fr);height:auto;min-height:calc(100vh - 58px)}
-.left{grid-column:1;grid-row:1 / span 2}
-#center{height:60vh;grid-column:2}
-.right{grid-column:1 / -1;border-left:0;border-top:1px solid #34344b}
-.panel{padding:8px}
-button,.filebtn{padding:8px 7px}
-}
-@media(max-width:480px){
-.logo{font-size:16px}
-header button{padding:8px 6px}
-.layout{grid-template-columns:112px minmax(0,1fr)}
-.asset img{height:48px}
+.asset div{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+textarea{width:100%;min-height:105px;background:#11111c;color:#fff;
+border:1px solid #46465e;border-radius:8px;padding:12px;
+font:13px/1.5 Arial;resize:vertical}
+#preview{width:100%;display:block;background:#252536;border-radius:8px;
+aspect-ratio:900/520;touch-action:none}
+.previewButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.secondary{background:#34344a}
+#codeOutput{min-height:240px;font-family:monospace;font-size:11px;
+white-space:pre;overflow:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+#status{color:#c8aaff;font-size:12px;margin-top:8px}
+#gameStory{font-size:12px;color:#ddd;margin-top:8px}
+footer{text-align:center;padding:20px;color:#777;font-size:11px}
+@media(min-width:850px){
+main{grid-template-columns:1fr 1fr}
+.full{grid-column:1/-1}
 }
 </style>
 </head>
@@ -76,577 +51,334 @@ header button{padding:8px 6px}
 
 <header>
   <div class="logo">◈ TORVEX <span>STUDIO</span></div>
-  <div class="row" style="flex:0 0 auto">
-    <button onclick="saveProject()">Save</button>
-    <button onclick="document.getElementById('projectFile').click()">Load</button>
-  </div>
+  <span style="font-size:11px;color:#aaa">GAME CREATOR</span>
 </header>
 
-<div class="layout">
-<aside class="panel left">
-  <h3>1. YOUR IMAGES</h3>
-  <label class="filebtn" style="text-align:center">
-    + Upload Images
-    <input id="imageFiles" type="file" accept="image/*" multiple hidden>
+<main>
+
+<section class="card full">
+  <h2>1. Upload Your Images</h2>
+  <label class="upload">
+    <input id="files" type="file" accept="image/*" multiple>
+    <strong>＋ Add Your Images</strong>
+    <p>Upload your own backgrounds, characters, office, furniture, cars and other designs.</p>
   </label>
-  <p class="muted">Upload your backgrounds, characters, furniture, buildings and other game images.</p>
   <div id="assets"></div>
-
-  <h3>2. SCENE OBJECTS</h3>
-  <div id="objects"></div>
-  <button style="width:100%;margin-top:8px" onclick="removeSelected()">Delete Selected</button>
-  <button style="width:100%;margin-top:5px" onclick="clearScene()">Clear Scene</button>
-</aside>
-
-<section id="center">
-  <div class="toolbar">
-    <button onclick="applyCommand()">Apply Command</button>
-    <button onclick="centerSelected()">Center</button>
-    <button onclick="bringForward()">Bring Forward</button>
-    <button onclick="sendBackward()">Send Back</button>
-  </div>
-  <div id="stage">
-    <div id="sceneWrap">
-      <canvas id="scene" width="900" height="520"></canvas>
-    </div>
-  </div>
-  <div id="help">Select an uploaded image, then click the scene to place it. Drag objects to move them.</div>
 </section>
 
-<aside class="panel right">
-  <h3>3. IMAGE PLACEMENT COMMAND</h3>
-  <p class="muted">Write the image name and where you want it.</p>
-  <textarea id="command" placeholder="Example:
-Place desk at left
-Place guard at 700, 300
-Place computer at center"></textarea>
-  <button class="primary" style="width:100%;margin-top:7px" onclick="applyCommand()">Apply Placement</button>
-  <div id="log"></div>
+<section class="card">
+  <h2>2. Where Should Your Images Go?</h2>
+  <p>Write the image name and its position. Use one instruction per line.</p>
+  <textarea id="placement" placeholder="Examples:
+office background
+desk left
+guard right
+computer at 650,300
+Rahul center"></textarea>
+  <p>Tip: Image filenames should match the names in your instructions. Use words like background, left, right, center or coordinates.</p>
+</section>
 
-  <h3>4. SELECTED OBJECT</h3>
-  <label>Object Name</label>
-  <input id="objName" placeholder="Select an object">
-  <label>Position X (0–900)</label>
-  <input id="objX" type="number">
-  <label>Position Y (0–520)</label>
-  <input id="objY" type="number">
-  <label>Width</label>
-  <input id="objW" type="number">
-  <label>Height</label>
-  <input id="objH" type="number">
-  <button style="width:100%;margin-top:8px" onclick="updateSelected()">Update Object</button>
-
-  <h3>5. GAME STORY</h3>
-  <textarea id="story" placeholder="Write your game story here...
-
-Example:
+<section class="card">
+  <h2>3. Write Your Game Story</h2>
+  <textarea id="story" placeholder="Example:
 Rahul enters the office.
-The security guard talks to Rahul.
+The security guard stops Rahul.
 Rahul shows his ID card.
-The guard allows him inside."></textarea>
+The guard allows Rahul to enter."></textarea>
 
-  <h3>6. CHARACTER ACTIONS</h3>
-  <p class="muted">Use one instruction per line. Example formats:</p>
-  <textarea id="actions" placeholder="move Rahul to 500,300
-say Rahul: Hello, I am here!
-move Guard to 300,300
-say Guard: Welcome to the office!"></textarea>
+  <h2 style="margin-top:18px">4. What Should Characters Do?</h2>
+  <textarea id="actions" placeholder="Use supported instructions:
+say Guard: Stop! Show me your ID.
+say Rahul: Here is my ID.
+move Rahul to 500,300
+say Guard: Welcome inside!"></textarea>
+</section>
 
-  <button class="primary" style="width:100%;margin-top:12px" onclick="playGame()">▶ Preview Game</button>
-  <button style="width:100%;margin-top:7px" onclick="downloadGame()">Download Game HTML</button>
-  <input id="projectFile" type="file" accept=".json" hidden>
-  <p class="muted">The current prototype uses rule-based commands. It does not yet understand arbitrary natural language like a full AI model.</p>
-</aside>
-</div>
-
-<div id="playOverlay">
-  <div id="playBox">
-    <div class="row" style="align-items:center">
-      <b style="color:#bd96ff">TORVEX GAME PREVIEW</b>
-      <button onclick="closeGame()" style="margin-left:auto">Close ✕</button>
-    </div>
-    <canvas id="gameCanvas" width="900" height="520"></canvas>
-    <div id="gameText" class="muted">Game started</div>
-    <div class="muted">Use arrow keys or WASD to move the player. On phone, drag on the game screen.</div>
+<section class="card full">
+  <h2>5. Your Game Preview</h2>
+  <canvas id="preview" width="900" height="520"></canvas>
+  <div id="gameStory">Your game preview will appear here.</div>
+  <div class="previewButtons">
+    <button onclick="generateGame()">Generate Game</button>
+    <button class="secondary" onclick="playPreview()">▶ Play Preview</button>
+    <button class="secondary" onclick="stopPreview()">Stop</button>
   </div>
-</div>
+  <div id="status">Upload images and write your instructions to begin.</div>
+</section>
+
+<section class="card full">
+  <h2>6. Your Generated Game Code</h2>
+  <p>After generating, the complete standalone HTML game code will appear here. You can copy it or download it.</p>
+  <textarea id="codeOutput" placeholder="Your generated game HTML code will appear here..." spellcheck="false"></textarea>
+  <div class="previewButtons">
+    <button onclick="copyCode()">Copy Game Code</button>
+    <button class="secondary" onclick="downloadCode()">Download Game HTML</button>
+  </div>
+</section>
+
+</main>
+<footer>TORVEX STUDIO · Your imagination, your game.</footer>
 
 <script>
 const W=900,H=520;
-const canvas=document.getElementById('scene');
+const canvas=document.getElementById('preview');
 const ctx=canvas.getContext('2d');
-const gameCanvas=document.getElementById('gameCanvas');
-const gctx=gameCanvas.getContext('2d');
-
 let assets=[];
-let objects=[];
-let selectedAsset=null;
-let selectedObject=null;
-let dragging=null;
-let offset={x:0,y:0};
-let gameTimer=null;
-let gameRunning=false;
-let player={x:70,y:420,w:32,h:45,speed:4};
+let scene=[];
+let running=false;
+let timer=null;
+let player={x:80,y:440};
 let keys={};
-let actionList=[];
-let actionIndex=0;
-let actionTick=0;
-let dialogue='';
-let touchTarget=null;
+let dialogues=[];
+let dialogueIndex=0;
+let lastAction=0;
+let generatedCode='';
 
-function sayLog(s){
- document.getElementById('log').textContent=s;
-}
-
-function safeName(s){
- return s.replace(/\.[^/.]+$/,'').replace(/[_-]/g,' ').trim();
-}
-
-document.getElementById('imageFiles').addEventListener('change',async e=>{
- const files=[...e.target.files];
- for(const file of files){
-  if(!file.type.startsWith('image/'))continue;
-  const data=await readFile(file);
-  const img=new Image();
-  img.src=data;
-  await new Promise(resolve=>img.onload=resolve);
-  assets.push({
-   name:safeName(file.name),
-   fileName:file.name,
-   src:data,
-   image:img,
-   width:img.naturalWidth,
-   height:img.naturalHeight
-  });
- }
- renderAssets();
- sayLog(files.length+' file(s) uploaded');
- e.target.value='';
-});
-
-function readFile(file){
+function readImage(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>resolve({
+    name:file.name.replace(/\.[^.]+$/,'').replace(/[_-]/g,' ').toLowerCase(),
+    src:reader.result,img
+   });
+   img.onerror=reject;
+   img.src=reader.result;
+  };
   reader.onerror=reject;
   reader.readAsDataURL(file);
  });
 }
 
-function renderAssets(){
+document.getElementById('files').addEventListener('change',async e=>{
+ for(const f of e.target.files){
+  if(!f.type.startsWith('image/'))continue;
+  try{assets.push(await readImage(f));}
+  catch(err){console.error(err);}
+ }
+ showAssets();
+ document.getElementById('status').textContent=assets.length+' image(s) ready.';
+ e.target.value='';
+});
+
+function showAssets(){
  const root=document.getElementById('assets');
  root.innerHTML='';
- assets.forEach((a,i)=>{
-  const d=document.createElement('div');
-  d.className='asset'+(selectedAsset===i?' selected':'');
+ assets.forEach(a=>{
+  const box=document.createElement('div');
+  box.className='asset';
   const im=document.createElement('img');
   im.src=a.src;
   const name=document.createElement('div');
   name.textContent=a.name;
-  d.append(im,name);
-  d.onclick=()=>{selectedAsset=i;renderAssets();sayLog('Selected: '+a.name);};
-  root.appendChild(d);
+  box.append(im,name);
+  root.append(box);
  });
 }
 
-function addImageToScene(asset,x=W/2,y=H/2){
- const maxW=220,maxH=180;
- const ratio=Math.min(maxW/asset.width,maxH/asset.height,1);
- const obj={
-  id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),
-  name:asset.name,
-  src:asset.src,
-  image:asset.image,
-  x,y,
-  w:Math.max(20,asset.width*ratio),
-  h:Math.max(20,asset.height*ratio),
-  visible:true
- };
- objects.push(obj);
- selectObject(obj);
- draw();
- renderObjects();
- return obj;
+function findAsset(name){
+ const n=name.toLowerCase().trim();
+ return assets.find(a=>a.name===n)||
+ assets.find(a=>a.name.includes(n)||n.includes(a.name));
 }
 
-function selectObject(obj){
- selectedObject=obj;
- updateInspector();
- renderObjects();
- draw();
+function findPosition(text){
+ const t=text.toLowerCase();
+ const coords=text.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);
+ if(coords)return{x:clamp(+coords[1],0,W),y:clamp(+coords[2],0,H)};
+ if(t.includes('left'))return{x:W*.2,y:H*.55};
+ if(t.includes('right'))return{x:W*.8,y:H*.55};
+ if(t.includes('top'))return{x:W*.5,y:H*.2};
+ if(t.includes('bottom'))return{x:W*.5,y:H*.8};
+ return{x:W*.5,y:H*.5};
 }
+function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
 
-function updateInspector(){
- const o=selectedObject;
- document.getElementById('objName').value=o?o.name:'';
- document.getElementById('objX').value=o?Math.round(o.x):'';
- document.getElementById('objY').value=o?Math.round(o.y):'';
- document.getElementById('objW').value=o?Math.round(o.w):'';
- document.getElementById('objH').value=o?Math.round(o.h):'';
-}
+function buildScene(){
+ scene=[];
+ const lines=document.getElementById('placement').value.split('\n')
+ .map(s=>s.trim()).filter(Boolean);
 
-function renderObjects(){
- const root=document.getElementById('objects');
- root.innerHTML='';
- objects.forEach(o=>{
-  const d=document.createElement('div');
-  d.className='objectRow'+(o===selectedObject?' active':'');
-  const a=document.createElement('span');
-  a.textContent=o.name;
-  const b=document.createElement('span');
-  b.textContent='✥';
-  d.append(a,b);
-  d.onclick=()=>selectObject(o);
-  root.appendChild(d);
- });
+ for(const line of lines){
+  const match=line.match(/^(?:place\s+)?(.+?)(?:\s+at\s+|\s+)(left|right|center|middle|top|bottom|-?\d+(?:\.\d+)?\s*[, ]\s*-?\d+(?:\.\d+)?)$/i);
+  let asset=null,pos=null;
+
+  if(match){
+   asset=findAsset(match[1]);
+   pos=findPosition(match[2]);
+  }else{
+   const name=line.replace(/^place\s+/i,'').replace(/^add\s+/i,'');
+   asset=findAsset(name);
+   if(asset)pos={x:W/2,y:H/2};
+  }
+
+  if(asset&&pos){
+   const isBackground=asset.name.includes('background')||asset.name.includes('bg');
+   const maxW=isBackground?W:230;
+   const maxH=isBackground?H:190;
+   const ratio=Math.min(maxW/asset.img.width,maxH/asset.img.height,1);
+   scene.push({
+    name:asset.name,src:asset.src,img:asset.img,
+    x:pos.x,y:pos.y,
+    w:isBackground?W:asset.img.width*ratio,
+    h:isBackground?H:asset.img.height*ratio,
+    background:isBackground
+   });
+  }
+ }
 }
 
 function draw(){
  ctx.clearRect(0,0,W,H);
- ctx.fillStyle='#29293a';
+ ctx.fillStyle='#333343';
  ctx.fillRect(0,0,W,H);
- // Grid
- ctx.strokeStyle='#3a3a4e';
- ctx.lineWidth=1;
- for(let x=0;x<W;x+=50){
-  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
- }
- for(let y=0;y<H;y+=50){
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
- }
- objects.forEach(o=>{
-  if(!o.visible)return;
-  ctx.drawImage(o.image,o.x-o.w/2,o.y-o.h/2,o.w,o.h);
-  if(o===selectedObject){
-   ctx.strokeStyle='#bd96ff';
-   ctx.lineWidth=3;
-   ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);
-   ctx.fillStyle='#bd96ff';
-   ctx.fillRect(o.x+o.w/2-5,o.y+o.h/2-5,10,10);
-  }
+
+ scene.filter(o=>o.background).forEach(o=>{
+  ctx.drawImage(o.img,0,0,W,H);
  });
-}
+ scene.filter(o=>!o.background).forEach(o=>{
+  ctx.drawImage(o.img,o.x-o.w/2,o.y-o.h/2,o.w,o.h);
+ });
 
-function getPos(e){
- const r=canvas.getBoundingClientRect();
- return {
-  x:(e.clientX-r.left)*W/r.width,
-  y:(e.clientY-r.top)*H/r.height
- };
-}
-
-canvas.addEventListener('pointerdown',e=>{
- const p=getPos(e);
- const hit=[...objects].reverse().find(o=>
-  p.x>=o.x-o.w/2&&p.x<=o.x+o.w/2&&
-  p.y>=o.y-o.h/2&&p.y<=o.y+o.h/2
- );
- if(hit){
-  selectObject(hit);
-  dragging=hit;
-  offset.x=p.x-hit.x;
-  offset.y=p.y-hit.y;
-  canvas.setPointerCapture(e.pointerId);
- }else if(selectedAsset!==null){
-  addImageToScene(assets[selectedAsset],p.x,p.y);
-  dragging=selectedObject;
-  offset={x:0,y:0};
-  canvas.setPointerCapture(e.pointerId);
- }else{
-  selectedObject=null;
-  updateInspector();
-  renderObjects();
-  draw();
+ if(running){
+  ctx.fillStyle='#f5d27b';
+  ctx.fillRect(player.x-14,player.y-28,28,42);
+  ctx.fillStyle='#25202a';
+  ctx.fillRect(player.x-7,player.y-17,4,4);
+  ctx.fillRect(player.x+3,player.y-17,4,4);
  }
-});
 
-canvas.addEventListener('pointermove',e=>{
- if(!dragging)return;
- const p=getPos(e);
- dragging.x=Math.max(0,Math.min(W,p.x-offset.x));
- dragging.y=Math.max(0,Math.min(H,p.y-offset.y));
- updateInspector();
+ if(dialogues.length&&dialogueIndex>0){
+  ctx.fillStyle='#11111ddd';
+  ctx.fillRect(15,H-68,W-30,52);
+  ctx.fillStyle='white';
+  ctx.font='17px Arial';
+  ctx.fillText(dialogues[dialogueIndex-1].slice(0,95),28,H-37);
+ }
+}
+
+function generateGame(){
+ if(!assets.length){
+  alert('Please upload at least one image first.');
+  return;
+ }
+ buildScene();
+ if(!scene.length){
+  alert('No matching images found. Write image names matching your uploaded filenames, such as "desk left".');
+  return;
+ }
+ dialogues=document.getElementById('actions').value.split('\n')
+ .map(s=>s.trim())
+ .filter(s=>/^say\s+/i.test(s))
+ .map(s=>s.replace(/^say\s+/i,'').replace(':',' — '));
+
+ dialogueIndex=0;
+ running=false;
  draw();
-});
 
-canvas.addEventListener('pointerup',()=>dragging=null);
-canvas.addEventListener('pointercancel',()=>dragging=null);
-
-function updateSelected(){
- const o=selectedObject;
- if(!o)return;
- o.name=document.getElementById('objName').value||o.name;
- o.x=clamp(Number(document.getElementById('objX').value),0,W);
- o.y=clamp(Number(document.getElementById('objY').value),0,H);
- o.w=Math.max(5,Math.min(900,Number(document.getElementById('objW').value)||o.w));
- o.h=Math.max(5,Math.min(520,Number(document.getElementById('objH').value)||o.h));
- renderObjects();draw();updateInspector();
-}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-
-function removeSelected(){
- if(!selectedObject)return;
- objects=objects.filter(o=>o!==selectedObject);
- selectedObject=null;updateInspector();renderObjects();draw();
-}
-function clearScene(){
- if(!confirm('Clear all scene objects?'))return;
- objects=[];selectedObject=null;updateInspector();renderObjects();draw();
-}
-function centerSelected(){
- if(!selectedObject)return;
- selectedObject.x=W/2;selectedObject.y=H/2;updateInspector();draw();
-}
-function bringForward(){
- if(!selectedObject)return;
- objects=objects.filter(o=>o!==selectedObject);objects.push(selectedObject);
- renderObjects();draw();
-}
-function sendBackward(){
- if(!selectedObject)return;
- objects=objects.filter(o=>o!==selectedObject);objects.unshift(selectedObject);
- renderObjects();draw();
-}
-
-function findAssetByName(name){
- const n=name.toLowerCase().replace(/\.[^.]+$/,'').trim();
- return assets.find(a=>
-  a.name.toLowerCase()===n||
-  a.fileName.toLowerCase()===n||
-  a.name.toLowerCase().includes(n)||
-  n.includes(a.name.toLowerCase())
- );
-}
-
-function positionFromText(text){
- const t=text.toLowerCase();
- const coords=text.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);
- if(coords){
-  return {x:clamp(Number(coords[1]),0,W),y:clamp(Number(coords[2]),0,H)};
- }
- if(t.includes('left'))return{x:W*.2,y:H/2};
- if(t.includes('right'))return{x:W*.8,y:H/2};
- if(t.includes('top')||t.includes('upper'))return{x:W/2,y:H*.2};
- if(t.includes('bottom')||t.includes('lower'))return{x:W/2,y:H*.8};
- if(t.includes('center')||t.includes('middle'))return{x:W/2,y:H/2};
- if(t.includes('entrance'))return{x:W*.85,y:H*.65};
- return{x:W/2,y:H/2};
-}
-
-function applyCommand(){
- const raw=document.getElementById('command').value.trim();
- if(!raw){sayLog('Write a placement command first.');return;}
- // Supports: place desk at left; place guard at 500,300
- const match=raw.match(/(?:place|put|add|move)\s+(.+?)\s+(?:at|to|on)\s+(.+)/i);
- if(!match){
-  sayLog('Try: Place desk at left OR Place guard at 500,300');
-  return;
- }
- const asset=findAssetByName(match[1]);
- if(!asset){
-  sayLog('Image not found. Upload an image with a matching name first.');
-  return;
- }
- const p=positionFromText(match[2]);
- const existing=objects.find(o=>o.name.toLowerCase()===asset.name.toLowerCase());
- if(existing){
-  existing.x=p.x;existing.y=p.y;selectObject(existing);
- }else{
-  addImageToScene(asset,p.x,p.y);
- }
- sayLog(asset.name+' placed at '+Math.round(p.x)+', '+Math.round(p.y));
-}
-
-function saveProject(){
- const data={
-  version:1,
-  assets:assets.map(a=>({name:a.name,fileName:a.fileName,src:a.src})),
-  objects:objects.map(o=>({
-   name:o.name,src:o.src,x:o.x,y:o.y,w:o.w,h:o.h
-  })),
-  story:document.getElementById('story').value,
-  actions:document.getElementById('actions').value
- };
- downloadBlob(JSON.stringify(data,null,2),'torvex-project.json','application/json');
-}
-
-document.getElementById('projectFile').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;
- try{
-  const d=JSON.parse(await f.text());
-  assets=[];objects=[];
-  for(const a of d.assets||[]){
-   const im=await loadImage(a.src);
-   assets.push({...a,image:im,width:im.width,height:im.height});
-  }
-  for(const o of d.objects||[]){
-   const im=await loadImage(o.src);
-   objects.push({...o,image:im,visible:true});
-  }
-  document.getElementById('story').value=d.story||'';
-  document.getElementById('actions').value=d.actions||'';
-  selectedObject=null;selectedAsset=null;
-  renderAssets();renderObjects();updateInspector();draw();
-  sayLog('Project loaded successfully');
- }catch(err){alert('Could not load this project.');}
- e.target.value='';
-});
-
-function loadImage(src){
- return new Promise((resolve,reject)=>{
-  const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;
- });
-}
-function downloadBlob(content,name,type){
- const blob=new Blob([content],{type});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download=name;a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-// Parse simple character instructions.
-function parseActions(text){
- const lines=text.split(/\n/).map(s=>s.trim()).filter(Boolean);
- return lines.map(line=>{
-  let m=line.match(/^move\s+(.+?)\s+to\s+(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/i);
-  if(m)return{type:'move',name:m[1],x:clamp(+m[2],0,W),y:clamp(+m[3],0,H)};
-  m=line.match(/^say\s+(.+?)\s*:\s*(.*)/i);
-  if(m)return{type:'say',name:m[1],text:m[2]};
-  m=line.match(/^wait\s+(\d+)/i);
-  if(m)return{type:'wait',ticks:Math.max(1,Math.min(100,+m[1]))};
-  return{type:'say',name:'Narrator',text:line};
- });
-}
-
-function drawGame(){
- gctx.clearRect(0,0,W,H);
- gctx.fillStyle='#29293a';gctx.fillRect(0,0,W,H);
- objects.forEach(o=>{
-  if(o.visible)gctx.drawImage(o.image,o.x-o.w/2,o.y-o.h/2,o.w,o.h);
- });
- // Simple controllable player.
- gctx.fillStyle='#f5d27b';
- gctx.fillRect(player.x-player.w/2,player.y-player.h/2,player.w,player.h);
- gctx.fillStyle='#28202b';
- gctx.fillRect(player.x-7,player.y-12,5,5);
- gctx.fillRect(player.x+3,player.y-12,5,5);
- if(dialogue){
-  gctx.fillStyle='#10101add';gctx.fillRect(15,H-72,W-30,55);
-  gctx.fillStyle='white';gctx.font='18px Arial';
-  gctx.fillText(dialogue.slice(0,95),28,H-39);
- }
-}
-
-function stepActions(){
- if(actionIndex>=actionList.length)return;
- const a=actionList[actionIndex];
- if(a.type==='say'){
-  dialogue=a.name+': '+a.text;
-  actionIndex++;
- }else if(a.type==='wait'){
-  actionTick++;
-  if(actionTick>=a.ticks){actionTick=0;actionIndex++;}
- }else if(a.type==='move'){
-  const target=objects.find(o=>o.name.toLowerCase().includes(a.name.toLowerCase()));
-  if(!target){actionIndex++;return;}
-  const dx=a.x-target.x,dy=a.y-target.y;
-  const dist=Math.hypot(dx,dy);
-  if(dist<4){actionIndex++;return;}
-  target.x+=dx/dist*2;
-  target.y+=dy/dist*2;
- }
-}
-
-function playGame(){
- if(!objects.length){
-  alert('Upload and place at least one image first.');return;
- }
- document.getElementById('playOverlay').style.display='flex';
- player={x:70,y:420,w:32,h:45,speed:4};
- actionList=parseActions(document.getElementById('actions').value);
- actionIndex=0;actionTick=0;dialogue='';
- gameRunning=true;
  const story=document.getElementById('story').value.trim();
- document.getElementById('gameText').textContent=story||'Explore your game world.';
- if(gameTimer)clearInterval(gameTimer);
- gameTimer=setInterval(()=>{
-  if(!gameRunning)return;
-  if(keys.ArrowLeft||keys.a)player.x-=player.speed;
-  if(keys.ArrowRight||keys.d)player.x+=player.speed;
-  if(keys.ArrowUp||keys.w)player.y-=player.speed;
-  if(keys.ArrowDown||keys.s)player.y+=player.speed;
-  player.x=clamp(player.x,player.w/2,W-player.w/2);
-  player.y=clamp(player.y,player.h/2,H-player.h/2);
-  stepActions();
-  drawGame();
- },1000/30);
+ document.getElementById('gameStory').textContent=
+ story||'Your game world is ready to preview.';
+
+ generatedCode=createGameHTML();
+ document.getElementById('codeOutput').value=generatedCode;
+ document.getElementById('status').textContent=
+ 'Game generated! Preview and HTML code are ready.';
 }
-function closeGame(){
- gameRunning=false;
- if(gameTimer)clearInterval(gameTimer);
- document.getElementById('playOverlay').style.display='none';
+
+function playPreview(){
+ if(!scene.length)generateGame();
+ if(!scene.length)return;
+ stopPreview();
+ running=true;
+ player={x:80,y:440};
+ dialogueIndex=0;
+ lastAction=Date.now();
+ draw();
+
+ timer=setInterval(()=>{
+  if(keys.ArrowLeft||keys.a)player.x-=4;
+  if(keys.ArrowRight||keys.d)player.x+=4;
+  if(keys.ArrowUp||keys.w)player.y-=4;
+  if(keys.ArrowDown||keys.s)player.y+=4;
+  player.x=clamp(player.x,14,W-14);
+  player.y=clamp(player.y,25,H-20);
+
+  if(dialogueIndex<dialogues.length&&Date.now()-lastAction>2500){
+   dialogueIndex++;
+   lastAction=Date.now();
+  }
+  draw();
+ },33);
+}
+function stopPreview(){
+ running=false;
+ if(timer)clearInterval(timer);
+ timer=null;
+ draw();
 }
 
 window.addEventListener('keydown',e=>{keys[e.key]=true;});
 window.addEventListener('keyup',e=>{keys[e.key]=false;});
 
-gameCanvas.addEventListener('pointerdown',e=>{
- touchTarget={x:e.clientX,y:e.clientY};
+let touch=null;
+canvas.addEventListener('pointerdown',e=>{
+ touch={x:e.clientX,y:e.clientY};
 });
-gameCanvas.addEventListener('pointermove',e=>{
- if(!touchTarget)return;
- const dx=e.clientX-touchTarget.x,dy=e.clientY-touchTarget.y;
- player.x=clamp(player.x+dx*W/gameCanvas.clientWidth,0,W);
- player.y=clamp(player.y+dy*H/gameCanvas.clientHeight,0,H);
- touchTarget={x:e.clientX,y:e.clientY};
+canvas.addEventListener('pointermove',e=>{
+ if(!touch||!running)return;
+ player.x+=(e.clientX-touch.x)*W/canvas.clientWidth;
+ player.y+=(e.clientY-touch.y)*H/canvas.clientHeight;
+ touch={x:e.clientX,y:e.clientY};
+ draw();
 });
-gameCanvas.addEventListener('pointerup',()=>touchTarget=null);
-gameCanvas.addEventListener('pointercancel',()=>touchTarget=null);
+canvas.addEventListener('pointerup',()=>touch=null);
+canvas.addEventListener('pointercancel',()=>touch=null);
 
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function downloadGame(){
- if(!objects.length){alert('Place images in the scene first.');return;}
- const exported={
-  objects:objects.map(o=>({
-   name:o.name,src:o.src,x:o.x,y:o.y,w:o.w,h:o.h
+function createGameHTML(){
+ const data={
+  scene:scene.map(o=>({
+   name:o.name,src:o.src,x:o.x,y:o.y,w:o.w,h:o.h,
+   background:o.background
   })),
   story:document.getElementById('story').value,
   actions:document.getElementById('actions').value
  };
- const json=JSON.stringify(exported).replace(/</g,'\\u003c');
- const html=`<!DOCTYPE html>
-<html><head><meta charset="UTF-8">
+ const json=JSON.stringify(data).replace(/</g,'\\u003c');
+
+ return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My TORVEX Game</title>
 <style>
-body{margin:0;background:#151522;color:white;font-family:Arial;text-align:center}
+body{margin:0;background:#11111c;color:white;text-align:center;font-family:Arial}
 h2{color:#bd96ff}
-canvas{width:min(96vw,900px);height:auto;max-height:75vh;background:#29293a;touch-action:none}
-p{font-size:13px}
-</style></head><body>
-<h2>◈ TORVEX GAME</h2>
-<canvas id="c" width="900" height="520"></canvas>
+canvas{width:min(96vw,900px);height:auto;background:#333;touch-action:none}
+p{padding:8px;font-size:13px}
+</style>
+</head>
+<body>
+<h2>◈ MY TORVEX GAME</h2>
+<canvas id="game" width="900" height="520"></canvas>
 <p id="story"></p>
-<p>Use WASD or arrow keys. On phone, drag on the game screen.</p>
+<p>Move using WASD or arrow keys. On phone, drag on the game.</p>
 <script>
 const data=${json};
-const c=document.getElementById('c'),ctx=c.getContext('2d');
-const imgs=[];
-let player={x:70,y:420,w:32,h:45},keys={},dialogue='';
-let actions=data.actions.split(/\\n/).map(s=>s.trim()).filter(Boolean);
-let ai=0;
-data.objects.forEach(o=>{
- const im=new Image();im.src=o.src;imgs.push({o,im});
-});
+const c=document.getElementById('game');
+const x=c.getContext('2d');
 document.getElementById('story').textContent=data.story;
-window.onkeydown=e=>keys[e.key]=true;
-window.onkeyup=e=>keys[e.key]=false;
-let touch=null;
+const images=data.scene.map(o=>{
+ const im=new Image();im.src=o.src;return {o,im};
+});
+let player={x:80,y:440},keys={},dialogues=data.actions.split(/\\n/)
+.filter(s=>/^say\\s+/i.test(s))
+.map(s=>s.replace(/^say\\s+/i,'').replace(':',' — '));
+let di=0,last=Date.now(),touch=null;
+onkeydown=e=>keys[e.key]=true;
+onkeyup=e=>keys[e.key]=false;
 c.onpointerdown=e=>touch={x:e.clientX,y:e.clientY};
 c.onpointermove=e=>{
  if(!touch)return;
@@ -656,34 +388,55 @@ c.onpointermove=e=>{
 };
 c.onpointerup=()=>touch=null;
 function loop(){
- ctx.clearRect(0,0,900,520);
- ctx.fillStyle='#29293a';ctx.fillRect(0,0,900,520);
- imgs.forEach(({o,im})=>{
-  if(im.complete&&im.naturalWidth)ctx.drawImage(im,o.x-o.w/2,o.y-o.h/2,o.w,o.h);
+ x.clearRect(0,0,900,520);
+ x.fillStyle='#333343';x.fillRect(0,0,900,520);
+ images.filter(v=>v.o.background).forEach(v=>{
+  if(v.im.complete)x.drawImage(v.im,0,0,900,520);
+ });
+ images.filter(v=>!v.o.background).forEach(v=>{
+  if(v.im.complete)x.drawImage(v.im,v.o.x-v.o.w/2,v.o.y-v.o.h/2,v.o.w,v.o.h);
  });
  if(keys.ArrowLeft||keys.a)player.x-=4;
  if(keys.ArrowRight||keys.d)player.x+=4;
  if(keys.ArrowUp||keys.w)player.y-=4;
  if(keys.ArrowDown||keys.s)player.y+=4;
- player.x=Math.max(16,Math.min(884,player.x));
- player.y=Math.max(23,Math.min(497,player.y));
- ctx.fillStyle='#f5d27b';
- ctx.fillRect(player.x-16,player.y-22,32,45);
- ctx.fillStyle='#29202b';
- ctx.fillRect(player.x-7,player.y-12,5,5);
- ctx.fillRect(player.x+3,player.y-12,5,5);
- if(dialogue){
-  ctx.fillStyle='#10101add';ctx.fillRect(15,448,870,55);
-  ctx.fillStyle='white';ctx.font='18px Arial';ctx.fillText(dialogue.slice(0,95),28,482);
+ player.x=Math.max(14,Math.min(886,player.x));
+ player.y=Math.max(25,Math.min(500,player.y));
+ x.fillStyle='#f5d27b';x.fillRect(player.x-14,player.y-28,28,42);
+ if(di<dialogues.length&&Date.now()-last>3000){di++;last=Date.now();}
+ if(di>0){
+  x.fillStyle='#11111ddd';x.fillRect(15,452,870,50);
+  x.fillStyle='white';x.font='17px Arial';x.fillText(dialogues[di-1].slice(0,95),28,483);
  }
  requestAnimationFrame(loop);
 }
 loop();
-<\/script></body></html>`;
- downloadBlob(html,'my-torvex-game.html','text/html');
- sayLog('Game HTML downloaded');
+<\/script>
+</body>
+</html>`;
 }
 
+function copyCode(){
+ const box=document.getElementById('codeOutput');
+ if(!box.value){alert('Generate the game first.');return;}
+ box.select();
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(box.value)
+   .then(()=>alert('Game code copied!'))
+   .catch(()=>alert('Select and copy the code manually.'));
+ }else{
+  try{document.execCommand('copy');alert('Game code copied!');}
+  catch(e){alert('Select and copy the code manually.');}
+ }
+}
+function downloadCode(){
+ if(!generatedCode){alert('Generate your game first.');return;}
+ const blob=new Blob([generatedCode],{type:'text/html'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='my-torvex-game.html';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 draw();
 </script>
 </body>
