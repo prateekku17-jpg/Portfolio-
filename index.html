@@ -1,33 +1,553 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prateek | Creator & Developer</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; background: #0f172a; color: #fff; padding: 50px; }
-        img { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #38bdf8; object-fit: cover; }
-        h1 { margin-top: 20px; font-size: 28px; }
-        p { color: #94a3b8; }
-        .links { margin-top: 30px; }
-        .btn { display: block; width: 280px; margin: 15px auto; padding: 12px; background: #38bdf8; color: #0f172a; text-decoration: none; font-weight: bold; border-radius: 8px; }
-        .btn:hover { background: #0ea5e9; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TORVEX Studio</title>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+ }
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b14;color:#eee;font-family:Arial,sans-serif}
+button{background:#25243b;color:white;border:1px solid #514178;padding:9px;border-radius:7px;cursor:pointer;margin:3px}
+button:hover,.active{background:#722bea}
+header{height:66px;background:#11101d;border-bottom:1px solid #6135a3;display:flex;align-items:center;justify-content:space-between;padding:8px 15px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:43px;height:43px}
+.brand strong{font-size:20px;letter-spacing:2px}
+.brand small{display:block;color:#b88aff;letter-spacing:4px;text-align:center}
+header button{font-size:12px}
+main{display:grid;grid-template-columns:205px minmax(0,1fr) 205px;height:calc(100dvh - 66px)}
+aside{background:#121522;padding:10px;overflow:auto}
+.left{border-right:1px solid #39304e}
+.right{border-left:1px solid #39304e}
+h3{font-size:12px;color:#b58bff;text-transform:uppercase;margin:16px 0 8px}
+#viewport{position:relative;min-width:0;overflow:hidden}
+#viewport canvas{display:block;touch-action:none}
+#status{position:absolute;bottom:10px;left:10px;background:#11101ddd;padding:8px;border-radius:6px;font-size:11px;pointer-events:none}
+input,textarea,select{width:100%;background:#202438;color:white;border:1px solid #514178;padding:9px;border-radius:6px;margin:4px 0}
+textarea{min-height:90px;resize:vertical}
+.full{width:100%}
+.item{padding:9px;background:#24263a;margin:5px 0;border-radius:5px;cursor:pointer;font-size:12px}
+.item.selected{outline:1px solid #b58bff}
+label{font-size:12px;color:#b8b8c9;display:block;margin-top:9px}
+#mobileControls{display:none;position:absolute;bottom:18px;right:10px;z-index:3;gap:6px;align-items:end}
+#mobileControls button{width:43px;height:43px;border-radius:50%;touch-action:none;background:#402078dd}
+.dpad{display:grid;grid-template-columns:repeat(3,43px)}
+#designer{border-top:1px solid #403054;padding-top:5px}
+.note{font-size:11px;color:#aaa;line-height:1.5}
+@media(max-width:760px){
+ main{grid-template-columns:112px minmax(0,1fr)}
+ .right{display:none}
+ aside{padding:6px}
+ button{font-size:10px;padding:7px 4px}
+ .brand strong{font-size:15px}
+ .brand svg{width:34px}
+ #mobileControls{display:flex}
+}
+</style>
 </head>
 <body>
 
-    <!-- Yahan apni photo ka link daal dena -->
-    <img src="https://via.placeholder.com/150" alt="Prateek">
-    
-    <h1>Prateek</h1>
-    <p>Creator of Multiple Web Projects & Platforms</p>
+<header>
+ <div class="brand">
+  <!-- TORVEX ORIGINAL INLINE LOGO -->
+  <svg viewBox="0 0 100 100" aria-label="TORVEX logo">
+   <defs>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+     <stop stop-color="#e4b5ff"/>
+     <stop offset=".5" stop-color="#a44cff"/>
+     <stop offset="1" stop-color="#5b16d7"/>
+    </linearGradient>
+   </defs>
+   <path d="M50 3 L96 27 L78 39 L50 23 L22 39 L4 27 Z" fill="url(#purple)"/>
+   <path d="M13 34 L38 46 L38 87 L50 96 L62 87 L62 46 L87 34 L73 57 L73 79 L50 100 L27 79 L27 57 Z" fill="url(#purple)"/>
+   <path d="M35 43 L65 43 L50 60 Z" fill="#fff"/>
+  </svg>
+  <div>
+   <strong>TORVEX</strong>
+   <small>STUDIO</small>
+  </div>
+ </div>
+ <div>
+  <button id="save">Save</button>
+  <button id="load">Load</button>
+  <button id="play">▶ Play</button>
+ </div>
+</header>
 
-    <div class="links">
-        <!-- Yahan apni teeno websites ke links daal dena -->
-        <a href="#" class="btn" target="_blank">Website 1</a>
-        <a href="#" class="btn" target="_blank">Website 2</a>
-        <a href="#" class="btn" target="_blank">Website 3</a>
-    </div>
+<main>
+<aside class="left">
 
+<h3>Game Designer</h3>
+<div id="designer">
+ <textarea id="gamePrompt" placeholder="Describe your complete game idea...&#10;&#10;Example: Create a horror game where a player is trapped in a forest, finds three keys and escapes a haunted house."></textarea>
+ <button class="full" id="generateGame">✦ Generate Game Code</button>
+ <p class="note">Creates a downloadable playable browser-game starter based on your description.</p>
+</div>
+
+<h3>AI Scene Creator</h3>
+<textarea id="scenePrompt" placeholder="Create a dark forest with trees and a house..."></textarea>
+<button class="full" id="generateScene">Generate 3D Scene</button>
+
+<h3>Create Objects</h3>
+<button class="full" id="cube">＋ Cube</button>
+<button class="full" id="sphere">＋ Sphere</button>
+<button class="full" id="plane">＋ Plane</button>
+<button class="full" id="tree">＋ Tree</button>
+<button class="full" id="character">＋ Character</button>
+
+<h3>Transform</h3>
+<button id="move" class="active">Move</button>
+<button id="rotate">Rotate</button>
+<button id="scale">Scale</button>
+
+<h3>Scene Objects</h3>
+<div id="objects"></div>
+</aside>
+
+<section id="viewport">
+ <div id="status">TORVEX Studio Alpha 0.3 · Ready</div>
+ <div id="mobileControls">
+  <div class="dpad">
+   <span></span><button data-key="w">▲</button><span></span>
+   <button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button>
+  </div>
+  <button data-key=" ">JUMP</button>
+ </div>
+</section>
+
+<aside class="right">
+<h3>Inspector</h3>
+<div id="inspector">Select an object.</div>
+<h3>About</h3>
+<p class="note">TORVEX Studio is an experimental game creation platform.</p>
+<p class="note">Dream. Create. Play.</p>
+</aside>
+</main>
+
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {TransformControls} from "three/addons/controls/TransformControls.js";
+
+const viewport=document.getElementById("viewport");
+const status=document.getElementById("status");
+const objectPanel=document.getElementById("objects");
+const inspector=document.getElementById("inspector");
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x111827);
+
+const camera=new THREE.PerspectiveCamera(65,1,.1,1000);
+camera.position.set(8,8,12);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+viewport.appendChild(renderer.domElement);
+
+const orbit=new OrbitControls(camera,renderer.domElement);
+orbit.enableDamping=true;
+
+const transform=new TransformControls(camera,renderer.domElement);
+scene.add(transform);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x596078,2));
+
+const sunlight=new THREE.DirectionalLight(0xffffff,2);
+sunlight.position.set(7,12,5);
+sunlight.castShadow=true;
+scene.add(sunlight);
+
+scene.add(new THREE.GridHelper(50,50,0x7450a8,0x34324c));
+
+let selected=null;
+let count=0;
+let playing=false;
+const objects=[];
+const generated=[];
+const keys={};
+
+function say(text){status.textContent=text}
+
+function resize(){
+ const w=viewport.clientWidth,h=viewport.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+}
+window.addEventListener("resize",resize);
+resize();
+
+transform.addEventListener("dragging-changed",e=>{
+ orbit.enabled=!e.value&&!playing;
+});
+
+transform.addEventListener("change",updateInspector);
+
+function mat(color){
+ return new THREE.MeshStandardMaterial({color,roughness:.8});
+}
+
+function addObject(type,pos=[0,0,0],color=0x9a60ee){
+ let obj;
+
+ if(type==="Character"){
+  obj=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.35,.8,5,12),mat(color));
+  body.position.y=.85;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.3,20,16),mat(0xf0c29c));
+  head.position.y=1.55;
+  body.castShadow=true;
+  obj.add(body,head);
+ }else{
+  let geometry;
+  if(type==="Cube")geometry=new THREE.BoxGeometry(1,1,1);
+  if(type==="Sphere")geometry=new THREE.SphereGeometry(.7,24,16);
+  if(type==="Plane")geometry=new THREE.PlaneGeometry(5,5);
+  if(type==="Tree")geometry=new THREE.ConeGeometry(.8,2.5,8);
+  obj=new THREE.Mesh(geometry,mat(color));
+  obj.castShadow=true;
+  obj.receiveShadow=true;
+  if(type==="Plane")obj.rotation.x=-Math.PI/2;
+ }
+ obj.name=type+"_"+(++count);
+ obj.position.set(...pos);
+ scene.add(obj);
+ objects.push(obj);
+ select(obj);
+ refresh();
+ return obj;
+}
+
+function select(obj){
+ selected=obj;
+ if(!playing)transform.attach(obj);
+ refresh();
+ updateInspector();
+}
+
+function refresh(){
+ objectPanel.innerHTML="";
+ objects.forEach(obj=>{
+  const div=document.createElement("div");
+  div.className="item"+(obj===selected?" selected":"");
+  div.textContent=obj.name;
+  div.onclick=()=>select(obj);
+  objectPanel.appendChild(div);
+ });
+}
+
+function updateInspector(){
+ inspector.innerHTML="";
+ if(!selected){inspector.textContent="Select an object.";return;}
+ const heading=document.createElement("b");
+ heading.textContent=selected.name;
+ inspector.appendChild(heading);
+ ["x","y","z"].forEach(axis=>{
+  const label=document.createElement("label");
+  label.textContent="Position "+axis.toUpperCase();
+  const input=document.createElement("input");
+  input.type="number";
+  input.step=".1";
+  input.value=selected.position[axis].toFixed(2);
+  input.onchange=()=>{
+   selected.position[axis]=Number(input.value)||0;
+  };
+  inspector.append(label,input);
+ });
+}
+
+document.getElementById("cube").onclick=()=>addObject("Cube");
+document.getElementById("sphere").onclick=()=>addObject("Sphere");
+document.getElementById("plane").onclick=()=>addObject("Plane");
+document.getElementById("tree").onclick=()=>addObject("Tree");
+document.getElementById("character").onclick=()=>addObject("Character");
+
+function setMode(mode){
+ transform.setMode(mode);
+ ["move","rotate","scale"].forEach(id=>{
+  document.getElementById(id).classList.toggle("active",id===mode);
+ });
+}
+document.getElementById("move").onclick=()=>setMode("translate");
+document.getElementById("rotate").onclick=()=>setMode("rotate");
+document.getElementById("scale").onclick=()=>setMode("scale");
+
+/* PROCEDURAL TEXT-TO-SCENE CREATOR */
+
+function generateScene(){
+ const prompt=document.getElementById("scenePrompt").value.toLowerCase();
+ if(!prompt.trim()){say("Write a scene prompt first.");return;}
+
+ generated.forEach(obj=>{
+  scene.remove(obj);
+  const index=objects.indexOf(obj);
+  if(index>=0)objects.splice(index,1);
+ });
+ generated.length=0;
+ selected=null;
+ transform.detach();
+
+ const horror=prompt.includes("horror")||prompt.includes("dark");
+ const forest=prompt.includes("forest")||prompt.includes("tree");
+ const house=prompt.includes("house");
+ const snow=prompt.includes("snow");
+
+ scene.background.set(snow?0x9ab9d7:horror?0x090d18:0x111827);
+ scene.fog=horror?new THREE.FogExp2(0x111827,.035):null;
+ sunlight.intensity=horror?.65:2;
+
+ function create(type,pos,color){
+  const obj=addObject(type,pos,color);
+  generated.push(obj);
+  return obj;
+ }
+
+ create("Plane",[0,0,0],snow?0xe3eaf1:0x466c46);
+
+ if(forest){
+  for(let i=0;i<16;i++){
+   const x=(Math.random()-.5)*18;
+   const z=(Math.random()-.5)*18;
+   if(Math.abs(x)<2&&Math.abs(z)<2)continue;
+   create("Tree",[x,1.25,z],horror?0x26392e:0x26804b);
+  }
+ }
+ if(house){
+  const base=create("Cube",[0,1,0],0x866046);
+  base.scale.set(3,2,3);
+  const roof=create("Cube",[0,2.2,0],0x452c45);
+  roof.scale.set(3.5,.4,3.5);
+ }
+ if(prompt.includes("character")||prompt.includes("player")){
+  create("Character",[0,0,3],0x873bea);
+ }
+ refresh();
+ say("Procedural scene generated!");
+}
+document.getElementById("generateScene").onclick=generateScene;
+
+/* SAVE / LOAD SCENE */
+
+function saveScene(){
+ const data=objects.map(obj=>({
+  name:obj.name,
+  position:obj.position.toArray(),
+  rotation:obj.rotation.toArray(),
+  scale:obj.scale.toArray(),
+  color:obj.material?.color?.getHex()??0x9a60ee
+ }));
+ download("torvex-scene.json",JSON.stringify(data,null,2),"application/json");
+ say("Scene saved!");
+}
+
+function download(filename,content,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();
+ URL.revokeObjectURL(url);
+}
+
+document.getElementById("save").onclick=saveScene;
+
+document.getElementById("load").onclick=()=>{
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept=".json";
+ input.onchange=async()=>{
+  try{
+   const data=JSON.parse(await input.files[0].text());
+   objects.forEach(obj=>scene.remove(obj));
+   objects.length=0;
+   generated.length=0;
+   selected=null;
+   transform.detach();
+   data.forEach(item=>{
+    const type=item.name.split("_")[0];
+    const obj=addObject(type,item.position,item.color);
+    obj.name=item.name;
+    obj.rotation.fromArray(item.rotation);
+    obj.scale.fromArray(item.scale);
+   });
+   refresh();
+   say("Scene loaded!");
+  }catch(e){say("Could not load scene.");}
+ };
+ input.click();
+};
+
+/* PLAY MODE */
+
+document.getElementById("play").onclick=()=>{
+ playing=!playing;
+ orbit.enabled=!playing;
+ document.getElementById("play").textContent=playing?"■ Stop":"▶ Play";
+ if(playing)transform.detach();
+ else if(selected)transform.attach(selected);
+ say(playing?"Play mode: WASD / touch controls":"Editor mode");
+};
+
+window.addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);
+window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+
+document.querySelectorAll("[data-key]").forEach(button=>{
+ const key=button.dataset.key;
+ button.addEventListener("pointerdown",e=>{
+  e.preventDefault();keys[key]=true;
+ });
+ ["pointerup","pointerleave","pointercancel"].forEach(event=>{
+  button.addEventListener(event,()=>keys[key]=false);
+ });
+});
+
+/* GAME DESIGN -> DOWNLOADABLE STARTER GAME */
+
+function generateGameCode(){
+ const prompt=document.getElementById("gamePrompt").value.trim();
+ if(!prompt){say("Describe your game first.");return;}
+
+ const title=prompt.split(/[.!?\n]/)[0].slice(0,55)||"My TORVEX Game";
+ const safePrompt=JSON.stringify(prompt);
+ const safeTitle=JSON.stringify(title);
+
+ const game=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title.replace(/[<>&"]/g,"")}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c16;color:white;font-family:Arial;text-align:center}
+header{padding:14px;background:#171329}
+canvas{display:block;margin:15px auto;max-width:96vw;border:2px solid #8b48ef;border-radius:10px;background:#172c27;touch-action:none}
+button{background:#7028d9;color:white;border:0;padding:12px;border-radius:8px;margin:5px}
+#info{font-size:13px;color:#c8c5df}
+.controls{display:flex;justify-content:center;gap:8px}
+.controls button{width:54px;height:50px;touch-action:none}
+</style>
+</head>
+<body>
+<header><h2>TORVEX GAME</h2><div>${title.replace(/[<>&"]/g,"")}</div></header>
+<p id="info">Find three keys and reach the exit!</p>
+<canvas id="game" width="800" height="500"></canvas>
+<div class="controls">
+<button data-k="a">◀</button>
+<button data-k="w">▲</button>
+<button data-k="s">▼</button>
+<button data-k="d">▶</button>
+</div>
+<button onclick="location.reload()">Restart Game</button>
+<script>
+const design=${safePrompt};
+const title=${safeTitle};
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const keys={};
+const player={x:70,y:70,r:13,speed:3.2};
+const exit={x:740,y:430};
+let collected=0;
+let won=false;
+const treasures=[
+{x:220,y:110,taken:false},
+{x:590,y:180,taken:false},
+{x:350,y:390,taken:false}
+];
+const obstacles=[];
+for(let i=0;i<22;i++){
+ const x=80+Math.random()*650;
+ const y=70+Math.random()*370;
+ if(Math.hypot(x-player.x,y-player.y)>80)
+ obstacles.push({x,y,r:12+Math.random()*13});
+}
+window.addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);
+window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll("[data-k]").forEach(b=>{
+ const k=b.dataset.k;
+ b.onpointerdown=e=>{e.preventDefault();keys[k]=true};
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));
+});
+function circle(x,y,r,color){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+}
+function draw(){
+ ctx.fillStyle="#182b25";ctx.fillRect(0,0,800,500);
+ ctx.strokeStyle="#294437";ctx.lineWidth=2;
+ for(let x=0;x<800;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,500);ctx.stroke()}
+ for(let y=0;y<500;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke()}
+ obstacles.forEach(o=>circle(o.x,o.y,o.r,"#254a34"));
+ treasures.forEach(t=>{if(!t.taken)circle(t.x,t.y,10,"#ffd64e")});
+ circle(exit.x,exit.y,20,collected===3?"#40ff91":"#733a96");
+ circle(player.x,player.y,player.r,"#b875ff");
+ ctx.fillStyle="white";ctx.font="17px Arial";
+ ctx.fillText("Keys: "+collected+"/3",20,28);
+ ctx.fillText("Find the keys and reach the exit",20,52);
+ if(won){
+  ctx.fillStyle="#000b";ctx.fillRect(0,0,800,500);
+  ctx.fillStyle="#74ffad";ctx.font="bold 38px Arial";
+  ctx.fillText("YOU ESCAPED!",270,245);
+ }
+}
+function update(){
+ if(!won){
+  let dx=(keys["d"]?1:0)-(keys["a"]?1:0);
+  let dy=(keys["s"]?1:0)-(keys["w"]?1:0);
+  const length=Math.hypot(dx,dy)||1;
+  player.x=Math.max(14,Math.min(786,player.x+dx/length*player.speed));
+  player.y=Math.max(14,Math.min(486,player.y+dy/length*player.speed));
+  treasures.forEach(t=>{
+   if(!t.taken&&Math.hypot(player.x-t.x,player.y-t.y)<24){
+    t.taken=true;collected++;
+   }
+  });
+  if(collected===3&&Math.hypot(player.x-exit.x,player.y-exit.y)<30)won=true;
+ }
+ draw();
+ requestAnimationFrame(update);
+}
+update();
+<\/script>
+</body>
+</html>`;
+
+ download("torvex-game.html",game,"text/html");
+ say("Starter game code generated and downloaded!");
+}
+document.getElementById("generateGame").onclick=generateGameCode;
+
+/* RENDER */
+
+const clock=new THREE.Clock();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);
+ if(playing&&selected){
+  const speed=5*dt;
+  if(keys["w"])selected.position.z-=speed;
+  if(keys["s"])selected.position.z+=speed;
+  if(keys["a"])selected.position.x-=speed;
+  if(keys["d"])selected.position.x+=speed;
+  if(keys[" "])selected.position.y+=speed;
+ }
+ orbit.update();
+ renderer.render(scene,camera);
+}
+
+addObject("Cube");
+animate();
+</script>
 </body>
 </html>
