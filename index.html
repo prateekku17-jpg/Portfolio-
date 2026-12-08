@@ -1,443 +1,1222 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TORVEX Studio</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#11111c;color:#fff;font-family:Arial,sans-serif}
-header{padding:15px 18px;background:#1b1b2b;border-bottom:1px solid #38384d;
-display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:22px;font-weight:bold;color:#b991ff}
-.logo span{color:white;font-size:12px}
-button{border:0;border-radius:8px;padding:11px 15px;
-background:#7045b8;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1150px;margin:auto;padding:16px;display:grid;gap:15px}
-.card{background:#1b1b2b;border:1px solid #38384d;border-radius:13px;padding:15px}
-h2{font-size:16px;margin:0 0 12px;color:#c6a6ff}
-p{font-size:12px;color:#aaaabd;line-height:1.5}
-.upload{border:2px dashed #7656a9;border-radius:10px;padding:20px;
-text-align:center;cursor:pointer;color:#c8aaff}
-.upload input{display:none}
-#assets{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.asset{width:95px;background:#29293c;border:1px solid #484862;
-padding:6px;border-radius:8px;overflow:hidden}
-.asset img{width:100%;height:65px;object-fit:contain}
-.asset div{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-textarea{width:100%;min-height:105px;background:#11111c;color:#fff;
-border:1px solid #46465e;border-radius:8px;padding:12px;
-font:13px/1.5 Arial;resize:vertical}
-#preview{width:100%;display:block;background:#252536;border-radius:8px;
-aspect-ratio:900/520;touch-action:none}
-.previewButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.secondary{background:#34344a}
-#codeOutput{min-height:240px;font-family:monospace;font-size:11px;
-white-space:pre;overflow:auto}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1}
-#status{color:#c8aaff;font-size:12px;margin-top:8px}
-#gameStory{font-size:12px;color:#ddd;margin-top:8px}
-footer{text-align:center;padding:20px;color:#777;font-size:11px}
-@media(min-width:850px){
-main{grid-template-columns:1fr 1fr}
-.full{grid-column:1/-1}
+:root {
+  color-scheme: dark;
+  --bg: #10131b;
+  --panel: #191f2b;
+  --line: #303b50;
+  --text: #edf2fb;
+  --muted: #a8b4c8;
+  --accent: #70a7ff;
+  --good: #82d9ad;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid var(--line);
+  background: #131925;
+}
+
+header h1 { margin: 0; font-size: 30px; }
+header p { color: var(--muted); margin: 5px 0 0; }
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 17px;
+  min-width: 0;
+}
+
+h2 { font-size: 18px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 16px 0 7px; }
+
+label {
+  display: block;
+  font-weight: 650;
+  margin: 12px 0 6px;
+}
+
+input[type=file], textarea {
+  width: 100%;
+  background: #101722;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  padding: 10px;
+}
+
+textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.hint, small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #08111f;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #303d52;
+  color: var(--text);
+}
+
+button.danger {
+  background: #633a48;
+  color: white;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.asset-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.asset {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #111925;
+  padding: 8px;
+  border-radius: 9px;
+}
+
+.asset img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.asset .name {
+  overflow-wrap: anywhere;
+  flex: 1;
+  font-size: 13px;
+}
+
+.asset button {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.right {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.preview-wrap {
+  background: #0b1018;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #151b26;
+  border-radius: 8px;
+  aspect-ratio: 16/9;
+}
+
+.status {
+  color: var(--good);
+  font-size: 13px;
+  min-height: 20px;
+  margin-top: 8px;
+}
+
+#codeOutput {
+  min-height: 220px;
+  font-size: 12px;
+  white-space: pre;
+  overflow: auto;
+}
+
+.rules {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 18px;
+}
+
+footer {
+  max-width: 1250px;
+  margin: auto;
+  padding: 0 20px 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:850px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .panel { padding: 14px; }
+  header { padding: 18px 14px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">◈ TORVEX <span>STUDIO</span></div>
-  <span style="font-size:11px;color:#aaa">GAME CREATOR</span>
+  <h1>TORVEX Studio</h1>
+  <p>Upload pictures and sounds, describe your game, preview and export it.</p>
 </header>
 
 <main>
 
-<section class="card full">
-  <h2>1. Upload Your Images</h2>
-  <label class="upload">
-    <input id="files" type="file" accept="image/*" multiple>
-    <strong>＋ Add Your Images</strong>
-    <p>Upload your own backgrounds, characters, office, furniture, cars and other designs.</p>
-  </label>
-  <div id="assets"></div>
-</section>
+<section class="panel">
 
-<section class="card">
-  <h2>2. Where Should Your Images Go?</h2>
-  <p>Write the image name and its position. Use one instruction per line.</p>
-  <textarea id="placement" placeholder="Examples:
-office background
-desk left
-guard right
-computer at 650,300
-Rahul center"></textarea>
-  <p>Tip: Image filenames should match the names in your instructions. Use words like background, left, right, center or coordinates.</p>
-</section>
+  <h2>1. Add your game files</h2>
 
-<section class="card">
-  <h2>3. Write Your Game Story</h2>
-  <textarea id="story" placeholder="Example:
-Rahul enters the office.
-The security guard stops Rahul.
-Rahul shows his ID card.
-The guard allows Rahul to enter."></textarea>
+  <label>Images</label>
+  <input id="imageFiles" type="file" accept="image/*" multiple>
 
-  <h2 style="margin-top:18px">4. What Should Characters Do?</h2>
-  <textarea id="actions" placeholder="Use supported instructions:
-say Guard: Stop! Show me your ID.
-say Rahul: Here is my ID.
-move Rahul to 500,300
-say Guard: Welcome inside!"></textarea>
-</section>
-
-<section class="card full">
-  <h2>5. Your Game Preview</h2>
-  <canvas id="preview" width="900" height="520"></canvas>
-  <div id="gameStory">Your game preview will appear here.</div>
-  <div class="previewButtons">
-    <button onclick="generateGame()">Generate Game</button>
-    <button class="secondary" onclick="playPreview()">▶ Play Preview</button>
-    <button class="secondary" onclick="stopPreview()">Stop</button>
+  <div class="hint">
+    Use filenames like background.png, player.png, guard.png.
   </div>
-  <div id="status">Upload images and write your instructions to begin.</div>
-</section>
 
-<section class="card full">
-  <h2>6. Your Generated Game Code</h2>
-  <p>After generating, the complete standalone HTML game code will appear here. You can copy it or download it.</p>
-  <textarea id="codeOutput" placeholder="Your generated game HTML code will appear here..." spellcheck="false"></textarea>
-  <div class="previewButtons">
-    <button onclick="copyCode()">Copy Game Code</button>
-    <button class="secondary" onclick="downloadCode()">Download Game HTML</button>
+  <div id="imageList" class="asset-list"></div>
+
+  <label>Sounds (MP3, WAV, OGG, M4A)</label>
+  <input id="audioFiles" type="file" accept="audio/*" multiple>
+
+  <div class="hint">
+    Upload music, footsteps, door sounds and voice clips.
   </div>
+
+  <div id="audioList" class="asset-list"></div>
+
+  <h3>2. Describe image placement</h3>
+
+  <textarea id="placement" placeholder="background.png = background
+player.png = center
+guard.png = right
+desk.png = left"></textarea>
+
+  <div class="hint">
+    Positions: background, center, left, right, top-left,
+    top-right, bottom-left, bottom-right.
+  </div>
+
+  <h3>3. Write your game story</h3>
+
+  <textarea id="story" placeholder="It is midnight. The player enters the office to find a missing file."></textarea>
+
+  <h3>4. Character actions</h3>
+
+  <textarea id="actionsText" placeholder="player: say Welcome to the office!
+guard: say Who are you?
+player: move right
+player: say I am here to help."></textarea>
+
+  <div class="hint">
+    Supported actions: character: say dialogue
+    and player: move left/right/up/down.
+  </div>
+
+  <h3>5. Sound instructions</h3>
+
+  <textarea id="soundRules" placeholder="background: night.mp3 loop
+on start: intro.wav
+when: welcome = welcome.mp3"></textarea>
+
+  <ul class="rules">
+    <li>background: filename loop — looping background music.</li>
+    <li>on start: filename — sound when the game starts.</li>
+    <li>when: keyword = filename — sound when dialogue contains that keyword.</li>
+  </ul>
+
+  <label>Sound volume</label>
+  <input id="volume" type="range" min="0" max="1" step=".05" value=".7" style="width:100%">
+
+  <div class="actions">
+    <button id="buildBtn">Build / Update Preview</button>
+    <button id="playBtn" class="secondary">Play Preview</button>
+    <button id="stopBtn" class="secondary">Stop</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
 </section>
 
+<section class="right">
+
+  <div class="panel">
+    <h2>6. Game preview</h2>
+
+    <div class="preview-wrap">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+    </div>
+
+    <div class="hint">
+      Preview your 2D scene, dialogue, movement and sounds.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>7. Generated game code</h2>
+
+    <p class="hint">
+      Your uploaded images and sounds are embedded in this HTML game.
+    </p>
+
+    <textarea id="codeOutput" spellcheck="false" readonly></textarea>
+
+    <div class="actions">
+      <button id="copyBtn">Copy Code</button>
+      <button id="downloadBtn" class="secondary">Download Game HTML</button>
+    </div>
+  </div>
+
+</section>
 </main>
-<footer>TORVEX STUDIO · Your imagination, your game.</footer>
+
+<footer>
+  TORVEX Studio prototype. Browser audio normally starts after you press Play.
+</footer>
 
 <script>
-const W=900,H=520;
-const canvas=document.getElementById('preview');
-const ctx=canvas.getContext('2d');
-let assets=[];
-let scene=[];
-let running=false;
-let timer=null;
-let player={x:80,y:440};
-let keys={};
-let dialogues=[];
-let dialogueIndex=0;
-let lastAction=0;
-let generatedCode='';
+(() => {
+'use strict';
 
-function readImage(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>{
-   const img=new Image();
-   img.onload=()=>resolve({
-    name:file.name.replace(/\.[^.]+$/,'').replace(/[_-]/g,' ').toLowerCase(),
-    src:reader.result,img
-   });
-   img.onerror=reject;
-   img.src=reader.result;
+const $ = id => document.getElementById(id);
+
+const imageFiles = [];
+const audioFiles = [];
+
+let scene = [];
+let steps = [];
+let soundConfig = {
+  background: null,
+  start: null,
+  triggers: []
+};
+
+let playing = false;
+let stepIndex = 0;
+let timer = null;
+let player = {x:480,y:390};
+let currentDialogue = '';
+
+const canvas = $('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+function status(msg) {
+  $('status').textContent = msg;
+}
+
+function readFile(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function fileByName(list,name) {
+  const n = name.trim().toLowerCase();
+
+  return list.find(x =>
+    x.name.toLowerCase() === n
+  ) || list.find(x =>
+    x.name.toLowerCase().includes(n)
+  );
+}
+
+function addFiles(input,list) {
+
+  input.addEventListener('change', async () => {
+
+    for (const file of [...input.files]) {
+
+      if (list.some(x => x.name === file.name)) {
+        status('Duplicate filename skipped: ' + file.name);
+        continue;
+      }
+
+      try {
+        list.push({
+          name: file.name,
+          src: await readFile(file)
+        });
+      } catch(e) {
+        status('Could not read ' + file.name);
+      }
+    }
+
+    renderAssets();
+
+    status('Files ready. Click Build / Update Preview.');
+
+    input.value = '';
+  });
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g,c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function renderAssets() {
+
+  $('imageList').innerHTML = imageFiles.map((a,i) => `
+    <div class="asset">
+      <img src="${a.src}" alt="">
+      <span class="name">${escapeHTML(a.name)}</span>
+      <button class="danger" data-img="${i}">Remove</button>
+    </div>
+  `).join('');
+
+  $('audioList').innerHTML = audioFiles.map((a,i) => `
+    <div class="asset">
+      <span class="name">♫ ${escapeHTML(a.name)}</span>
+      <button data-audio="${i}">Play</button>
+      <button class="danger" data-del-audio="${i}">Remove</button>
+    </div>
+  `).join('');
+
+  $('imageList').querySelectorAll('[data-img]').forEach(b => {
+    b.onclick = () => {
+      imageFiles.splice(+b.dataset.img,1);
+      renderAssets();
+    };
+  });
+
+  $('audioList').querySelectorAll('[data-audio]').forEach(b => {
+    b.onclick = () => playOne(audioFiles[+b.dataset.audio]);
+  });
+
+  $('audioList').querySelectorAll('[data-del-audio]').forEach(b => {
+    b.onclick = () => {
+      audioFiles.splice(+b.dataset.delAudio,1);
+      renderAssets();
+    };
+  });
+}
+
+addFiles($('imageFiles'),imageFiles);
+addFiles($('audioFiles'),audioFiles);
+
+let activeAudio = [];
+
+function stopAudio() {
+  activeAudio.forEach(a => {
+    a.pause();
+    a.currentTime = 0;
+  });
+
+  activeAudio = [];
+}
+
+function playOne(asset,loop=false) {
+
+  if (!asset) return;
+
+  const audio = new Audio(asset.src);
+
+  audio.volume = Number($('volume').value);
+  audio.loop = loop;
+
+  activeAudio.push(audio);
+
+  audio.play().catch(() => {
+    status('Press Play Preview to allow browser audio.');
+  });
+
+  audio.onended = () => {
+    activeAudio = activeAudio.filter(x => x !== audio);
   };
-  reader.onerror=reject;
-  reader.readAsDataURL(file);
- });
+
+  return audio;
 }
 
-document.getElementById('files').addEventListener('change',async e=>{
- for(const f of e.target.files){
-  if(!f.type.startsWith('image/'))continue;
-  try{assets.push(await readImage(f));}
-  catch(err){console.error(err);}
- }
- showAssets();
- document.getElementById('status').textContent=assets.length+' image(s) ready.';
- e.target.value='';
-});
+function parseScene() {
 
-function showAssets(){
- const root=document.getElementById('assets');
- root.innerHTML='';
- assets.forEach(a=>{
-  const box=document.createElement('div');
-  box.className='asset';
-  const im=document.createElement('img');
-  im.src=a.src;
-  const name=document.createElement('div');
-  name.textContent=a.name;
-  box.append(im,name);
-  root.append(box);
- });
+  scene = [];
+
+  const lines = $('placement').value
+    .split('\n')
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  for (const line of lines) {
+
+    const match = line.match(
+      /^(.+?)\s*(?:=|:)\s*(background|center|left|right|top-left|top-right|bottom-left|bottom-right)$/i
+    );
+
+    if (!match) continue;
+
+    const asset = fileByName(imageFiles,match[1]);
+
+    if (asset) {
+      scene.push({
+        name: asset.name,
+        src: asset.src,
+        pos: match[2].toLowerCase()
+      });
+    }
+  }
 }
 
-function findAsset(name){
- const n=name.toLowerCase().trim();
- return assets.find(a=>a.name===n)||
- assets.find(a=>a.name.includes(n)||n.includes(a.name));
+function parseSteps() {
+
+  steps = [];
+
+  $('actionsText').value
+    .split('\n')
+    .map(x => x.trim())
+    .filter(Boolean)
+    .forEach(line => {
+
+      const match = line.match(
+        /^([^:]+):\s*(say|move)\s+(.+)$/i
+      );
+
+      if (!match) return;
+
+      const kind = match[2].toLowerCase();
+      const value = match[3].trim();
+
+      if (kind === 'say') {
+
+        steps.push({
+          type: 'say',
+          who: match[1].trim(),
+          text: value
+        });
+
+      } else if (
+        ['left','right','up','down'].includes(value.toLowerCase())
+      ) {
+
+        steps.push({
+          type: 'move',
+          who: match[1].trim(),
+          dir: value.toLowerCase()
+        });
+
+      }
+    });
 }
 
-function findPosition(text){
- const t=text.toLowerCase();
- const coords=text.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);
- if(coords)return{x:clamp(+coords[1],0,W),y:clamp(+coords[2],0,H)};
- if(t.includes('left'))return{x:W*.2,y:H*.55};
- if(t.includes('right'))return{x:W*.8,y:H*.55};
- if(t.includes('top'))return{x:W*.5,y:H*.2};
- if(t.includes('bottom'))return{x:W*.5,y:H*.8};
- return{x:W*.5,y:H*.5};
+function parseSounds() {
+
+  soundConfig = {
+    background: null,
+    start: null,
+    triggers: []
+  };
+
+  $('soundRules').value
+    .split('\n')
+    .map(x => x.trim())
+    .filter(Boolean)
+    .forEach(line => {
+
+      let match = line.match(
+        /^background:\s*(.+?)(?:\s+loop)?$/i
+      );
+
+      if (match) {
+        soundConfig.background =
+          fileByName(audioFiles,match[1]);
+        return;
+      }
+
+      match = line.match(/^on start:\s*(.+)$/i);
+
+      if (match) {
+        soundConfig.start =
+          fileByName(audioFiles,match[1]);
+        return;
+      }
+
+      match = line.match(
+        /^when:\s*(.+?)\s*=\s*(.+)$/i
+      );
+
+      if (match) {
+
+        const audio = fileByName(audioFiles,match[2]);
+
+        if (audio) {
+          soundConfig.triggers.push({
+            keyword: match[1].toLowerCase(),
+            audio: audio
+          });
+        }
+      }
+    });
 }
-function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
 
-function buildScene(){
- scene=[];
- const lines=document.getElementById('placement').value.split('\n')
- .map(s=>s.trim()).filter(Boolean);
+const imageMap = new Map();
 
- for(const line of lines){
-  const match=line.match(/^(?:place\s+)?(.+?)(?:\s+at\s+|\s+)(left|right|center|middle|top|bottom|-?\d+(?:\.\d+)?\s*[, ]\s*-?\d+(?:\.\d+)?)$/i);
-  let asset=null,pos=null;
+function imageCache(item) {
 
-  if(match){
-   asset=findAsset(match[1]);
-   pos=findPosition(match[2]);
-  }else{
-   const name=line.replace(/^place\s+/i,'').replace(/^add\s+/i,'');
-   asset=findAsset(name);
-   if(asset)pos={x:W/2,y:H/2};
+  if (!imageMap.has(item.src)) {
+    const img = new Image();
+    img.src = item.src;
+    imageMap.set(item.src,img);
   }
 
-  if(asset&&pos){
-   const isBackground=asset.name.includes('background')||asset.name.includes('bg');
-   const maxW=isBackground?W:230;
-   const maxH=isBackground?H:190;
-   const ratio=Math.min(maxW/asset.img.width,maxH/asset.img.height,1);
-   scene.push({
-    name:asset.name,src:asset.src,img:asset.img,
-    x:pos.x,y:pos.y,
-    w:isBackground?W:asset.img.width*ratio,
-    h:isBackground?H:asset.img.height*ratio,
-    background:isBackground
-   });
+  return imageMap.get(item.src);
+}
+
+function drawCover(img,x,y,w,h) {
+
+  const scale = Math.max(
+    w/img.width,
+    h/img.height
+  );
+
+  const sw = w/scale;
+  const sh = h/scale;
+
+  ctx.drawImage(
+    img,
+    (img.width-sw)/2,
+    (img.height-sh)/2,
+    sw,
+    sh,
+    x,y,w,h
+  );
+}
+
+function wrapText(text,x,y,maxWidth,lineHeight,maxLines) {
+
+  const words = text.split(/\s+/);
+
+  let line = '';
+  let count = 0;
+
+  for (const word of words) {
+
+    const test = line ? line + ' ' + word : word;
+
+    if (ctx.measureText(test).width > maxWidth && line) {
+
+      ctx.fillText(line,x,y);
+
+      line = word;
+      y += lineHeight;
+
+      if (++count >= maxLines-1) break;
+
+    } else {
+      line = test;
+    }
   }
- }
+
+  if (line) ctx.fillText(line,x,y);
 }
 
-function draw(){
- ctx.clearRect(0,0,W,H);
- ctx.fillStyle='#333343';
- ctx.fillRect(0,0,W,H);
+function draw() {
 
- scene.filter(o=>o.background).forEach(o=>{
-  ctx.drawImage(o.img,0,0,W,H);
- });
- scene.filter(o=>!o.background).forEach(o=>{
-  ctx.drawImage(o.img,o.x-o.w/2,o.y-o.h/2,o.w,o.h);
- });
+  ctx.clearRect(0,0,canvas.width,canvas.height);
 
- if(running){
-  ctx.fillStyle='#f5d27b';
-  ctx.fillRect(player.x-14,player.y-28,28,42);
-  ctx.fillStyle='#25202a';
-  ctx.fillRect(player.x-7,player.y-17,4,4);
-  ctx.fillRect(player.x+3,player.y-17,4,4);
- }
+  ctx.fillStyle = '#182333';
+  ctx.fillRect(0,0,960,540);
 
- if(dialogues.length&&dialogueIndex>0){
-  ctx.fillStyle='#11111ddd';
-  ctx.fillRect(15,H-68,W-30,52);
-  ctx.fillStyle='white';
-  ctx.font='17px Arial';
-  ctx.fillText(dialogues[dialogueIndex-1].slice(0,95),28,H-37);
- }
-}
+  const bg = scene.find(x => x.pos === 'background');
 
-function generateGame(){
- if(!assets.length){
-  alert('Please upload at least one image first.');
-  return;
- }
- buildScene();
- if(!scene.length){
-  alert('No matching images found. Write image names matching your uploaded filenames, such as "desk left".');
-  return;
- }
- dialogues=document.getElementById('actions').value.split('\n')
- .map(s=>s.trim())
- .filter(s=>/^say\s+/i.test(s))
- .map(s=>s.replace(/^say\s+/i,'').replace(':',' — '));
+  if (bg) {
+    const img = imageCache(bg);
 
- dialogueIndex=0;
- running=false;
- draw();
-
- const story=document.getElementById('story').value.trim();
- document.getElementById('gameStory').textContent=
- story||'Your game world is ready to preview.';
-
- generatedCode=createGameHTML();
- document.getElementById('codeOutput').value=generatedCode;
- document.getElementById('status').textContent=
- 'Game generated! Preview and HTML code are ready.';
-}
-
-function playPreview(){
- if(!scene.length)generateGame();
- if(!scene.length)return;
- stopPreview();
- running=true;
- player={x:80,y:440};
- dialogueIndex=0;
- lastAction=Date.now();
- draw();
-
- timer=setInterval(()=>{
-  if(keys.ArrowLeft||keys.a)player.x-=4;
-  if(keys.ArrowRight||keys.d)player.x+=4;
-  if(keys.ArrowUp||keys.w)player.y-=4;
-  if(keys.ArrowDown||keys.s)player.y+=4;
-  player.x=clamp(player.x,14,W-14);
-  player.y=clamp(player.y,25,H-20);
-
-  if(dialogueIndex<dialogues.length&&Date.now()-lastAction>2500){
-   dialogueIndex++;
-   lastAction=Date.now();
+    if (img.complete) {
+      drawCover(img,0,0,960,540);
+    }
   }
+
+  const coords = {
+    center:[480,300],
+    left:[210,320],
+    right:[750,320],
+    'top-left':[170,130],
+    'top-right':[790,130],
+    'bottom-left':[170,450],
+    'bottom-right':[790,450]
+  };
+
+  scene
+    .filter(x => x.pos !== 'background')
+    .forEach(x => {
+
+      const img = imageCache(x);
+
+      if (!img.complete) return;
+
+      const [cx,cy] = coords[x.pos] || coords.center;
+
+      const scale = Math.min(
+        230/img.width,
+        260/img.height,
+        1
+      );
+
+      const w = img.width*scale;
+      const h = img.height*scale;
+
+      ctx.drawImage(
+        img,
+        cx-w/2,
+        cy-h/2,
+        w,
+        h
+      );
+    });
+
+  ctx.fillStyle = 'rgba(0,0,0,.32)';
+  ctx.fillRect(0,0,960,540);
+
+  ctx.fillStyle = '#f2f6ff';
+  ctx.font = 'bold 22px system-ui';
+  ctx.fillText('TORVEX GAME PREVIEW',22,36);
+
+  ctx.beginPath();
+  ctx.arc(player.x,player.y,17,0,Math.PI*2);
+  ctx.fillStyle = '#70a7ff';
+  ctx.fill();
+
+  ctx.fillStyle = '#fff';
+  ctx.font = '14px system-ui';
+  ctx.fillText('PLAYER',player.x-28,player.y+37);
+
+  const story = $('story').value.trim();
+
+  if (story) {
+
+    ctx.fillStyle = 'rgba(4,8,15,.78)';
+    ctx.fillRect(18,455,924,65);
+
+    ctx.fillStyle = '#fff';
+    ctx.font = '16px system-ui';
+
+    wrapText(story,32,480,890,20,2);
+  }
+
+  if (currentDialogue) {
+
+    ctx.fillStyle = 'rgba(0,0,0,.82)';
+    ctx.fillRect(150,390,660,52);
+
+    ctx.fillStyle = '#fff';
+    ctx.font = '18px system-ui';
+
+    ctx.fillText(
+      currentDialogue.slice(0,85),
+      170,
+      423
+    );
+  }
+}
+
+function fireTriggers(text) {
+
+  const t = text.toLowerCase();
+
+  soundConfig.triggers.forEach(rule => {
+
+    if (t.includes(rule.keyword)) {
+      playOne(rule.audio);
+    }
+
+  });
+}
+
+function playStep(i) {
+
+  if (i >= steps.length) {
+    playing = false;
+    return;
+  }
+
+  const step = steps[i];
+
+  if (step.type === 'say') {
+
+    currentDialogue =
+      step.who + ': ' + step.text;
+
+    fireTriggers(step.text + ' ' + step.who);
+
+  } else if (step.type === 'move') {
+
+    const d = step.dir;
+
+    if (d === 'left') player.x = Math.max(20,player.x-75);
+    if (d === 'right') player.x = Math.min(940,player.x+75);
+    if (d === 'up') player.y = Math.max(55,player.y-75);
+    if (d === 'down') player.y = Math.min(520,player.y+75);
+  }
+
   draw();
- },33);
+
+  stepIndex++;
+
+  timer = setTimeout(
+    () => playStep(stepIndex),
+    step.type === 'say' ? 1800 : 650
+  );
 }
-function stopPreview(){
- running=false;
- if(timer)clearInterval(timer);
- timer=null;
- draw();
-}
 
-window.addEventListener('keydown',e=>{keys[e.key]=true;});
-window.addEventListener('keyup',e=>{keys[e.key]=false;});
+function makeExport() {
 
-let touch=null;
-canvas.addEventListener('pointerdown',e=>{
- touch={x:e.clientX,y:e.clientY};
-});
-canvas.addEventListener('pointermove',e=>{
- if(!touch||!running)return;
- player.x+=(e.clientX-touch.x)*W/canvas.clientWidth;
- player.y+=(e.clientY-touch.y)*H/canvas.clientHeight;
- touch={x:e.clientX,y:e.clientY};
- draw();
-});
-canvas.addEventListener('pointerup',()=>touch=null);
-canvas.addEventListener('pointercancel',()=>touch=null);
+  const data = {
+    images: imageFiles,
+    scene: scene,
+    story: $('story').value,
+    steps: steps,
+    audios: audioFiles,
+    soundConfig: soundConfig
+  };
 
-function createGameHTML(){
- const data={
-  scene:scene.map(o=>({
-   name:o.name,src:o.src,x:o.x,y:o.y,w:o.w,h:o.h,
-   background:o.background
-  })),
-  story:document.getElementById('story').value,
-  actions:document.getElementById('actions').value
- };
- const json=JSON.stringify(data).replace(/</g,'\\u003c');
-
- return `<!DOCTYPE html>
+  return `<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My TORVEX Game</title>
+
 <style>
-body{margin:0;background:#11111c;color:white;text-align:center;font-family:Arial}
-h2{color:#bd96ff}
-canvas{width:min(96vw,900px);height:auto;background:#333;touch-action:none}
-p{padding:8px;font-size:13px}
+body {
+  margin:0;
+  background:#101722;
+  color:white;
+  font:16px system-ui;
+  text-align:center;
+}
+
+main {
+  max-width:1000px;
+  margin:auto;
+  padding:12px;
+}
+
+canvas {
+  width:100%;
+  height:auto;
+  background:#182333;
+  border-radius:10px;
+}
+
+button {
+  padding:12px 20px;
+  margin:8px;
+  border:0;
+  border-radius:8px;
+  background:#70a7ff;
+  font-weight:bold;
+}
+
+#story { color:#cbd6e8; }
 </style>
 </head>
+
 <body>
-<h2>◈ MY TORVEX GAME</h2>
-<canvas id="game" width="900" height="520"></canvas>
+
+<main>
+<h2>My TORVEX Game</h2>
+
+<canvas id="game" width="960" height="540"></canvas>
+
 <p id="story"></p>
-<p>Move using WASD or arrow keys. On phone, drag on the game.</p>
+<p id="dialogue"></p>
+
+<button id="play">Play / Continue</button>
+<button id="stop">Stop sounds</button>
+
+</main>
+
 <script>
-const data=${json};
-const c=document.getElementById('game');
-const x=c.getContext('2d');
-document.getElementById('story').textContent=data.story;
-const images=data.scene.map(o=>{
- const im=new Image();im.src=o.src;return {o,im};
-});
-let player={x:80,y:440},keys={},dialogues=data.actions.split(/\\n/)
-.filter(s=>/^say\\s+/i.test(s))
-.map(s=>s.replace(/^say\\s+/i,'').replace(':',' — '));
-let di=0,last=Date.now(),touch=null;
-onkeydown=e=>keys[e.key]=true;
-onkeyup=e=>keys[e.key]=false;
-c.onpointerdown=e=>touch={x:e.clientX,y:e.clientY};
-c.onpointermove=e=>{
- if(!touch)return;
- player.x+=(e.clientX-touch.x)*900/c.clientWidth;
- player.y+=(e.clientY-touch.y)*520/c.clientHeight;
- touch={x:e.clientX,y:e.clientY};
-};
-c.onpointerup=()=>touch=null;
-function loop(){
- x.clearRect(0,0,900,520);
- x.fillStyle='#333343';x.fillRect(0,0,900,520);
- images.filter(v=>v.o.background).forEach(v=>{
-  if(v.im.complete)x.drawImage(v.im,0,0,900,520);
- });
- images.filter(v=>!v.o.background).forEach(v=>{
-  if(v.im.complete)x.drawImage(v.im,v.o.x-v.o.w/2,v.o.y-v.o.h/2,v.o.w,v.o.h);
- });
- if(keys.ArrowLeft||keys.a)player.x-=4;
- if(keys.ArrowRight||keys.d)player.x+=4;
- if(keys.ArrowUp||keys.w)player.y-=4;
- if(keys.ArrowDown||keys.s)player.y+=4;
- player.x=Math.max(14,Math.min(886,player.x));
- player.y=Math.max(25,Math.min(500,player.y));
- x.fillStyle='#f5d27b';x.fillRect(player.x-14,player.y-28,28,42);
- if(di<dialogues.length&&Date.now()-last>3000){di++;last=Date.now();}
- if(di>0){
-  x.fillStyle='#11111ddd';x.fillRect(15,452,870,50);
-  x.fillStyle='white';x.font='17px Arial';x.fillText(dialogues[di-1].slice(0,95),28,483);
- }
- requestAnimationFrame(loop);
+const DATA = ${JSON.stringify(data)};
+
+const c = document.getElementById('game');
+const g = c.getContext('2d');
+
+document.getElementById('story').textContent = DATA.story;
+
+const cache = new Map();
+
+function img(src) {
+  if (!cache.has(src)) {
+    let i = new Image();
+    i.src = src;
+    cache.set(src,i);
+  }
+  return cache.get(src);
 }
-loop();
+
+let x=480,y=390,index=0,run=false;
+let active=[],music=null;
+
+function sound(a,loop=false) {
+
+  if (!a) return;
+
+  let s = new Audio(a.src);
+
+  s.volume = .7;
+  s.loop = loop;
+
+  active.push(s);
+  s.play().catch(()=>{});
+
+  return s;
+}
+
+function stop() {
+
+  run = false;
+
+  active.forEach(a => {
+    a.pause();
+    a.currentTime = 0;
+  });
+
+  active = [];
+
+  if (music) {
+    music.pause();
+    music = null;
+  }
+}
+
+function trigger(t) {
+
+  DATA.soundConfig.triggers.forEach(r => {
+
+    if (t.toLowerCase().includes(r.keyword)) {
+      sound(r.audio);
+    }
+
+  });
+}
+
+function draw() {
+
+  g.clearRect(0,0,960,540);
+
+  g.fillStyle='#182333';
+  g.fillRect(0,0,960,540);
+
+  let bg = DATA.scene.find(a => a.pos === 'background');
+
+  if (bg) {
+
+    let i = img(bg.src);
+
+    if (i.complete) {
+
+      let s = Math.max(
+        960/i.width,
+        540/i.height
+      );
+
+      let w = 960/s;
+      let h = 540/s;
+
+      g.drawImage(
+        i,
+        (i.width-w)/2,
+        (i.height-h)/2,
+        w,h,
+        0,0,960,540
+      );
+    }
+  }
+
+  let p = {
+    center:[480,300],
+    left:[210,320],
+    right:[750,320],
+    'top-left':[170,130],
+    'top-right':[790,130],
+    'bottom-left':[170,450],
+    'bottom-right':[790,450]
+  };
+
+  DATA.scene
+    .filter(a => a.pos !== 'background')
+    .forEach(a => {
+
+      let i = img(a.src);
+
+      if (!i.complete) return;
+
+      let q = p[a.pos] || p.center;
+
+      let s = Math.min(
+        230/i.width,
+        260/i.height,
+        1
+      );
+
+      let w = i.width*s;
+      let h = i.height*s;
+
+      g.drawImage(
+        i,
+        q[0]-w/2,
+        q[1]-h/2,
+        w,h
+      );
+    });
+
+  g.beginPath();
+  g.arc(x,y,17,0,7);
+
+  g.fillStyle='#70a7ff';
+  g.fill();
+
+  g.fillStyle='white';
+  g.font='14px system-ui';
+  g.fillText('PLAYER',x-28,y+37);
+}
+
+function next() {
+
+  if (!run || index >= DATA.steps.length) {
+    run = false;
+    return;
+  }
+
+  let a = DATA.steps[index++];
+
+  if (a.type === 'say') {
+
+    document.getElementById('dialogue').textContent =
+      a.who + ': ' + a.text;
+
+    trigger(a.who + ' ' + a.text);
+
+  } else {
+
+    if (a.dir === 'left') x = Math.max(20,x-75);
+    if (a.dir === 'right') x = Math.min(940,x+75);
+    if (a.dir === 'up') y = Math.max(55,y-75);
+    if (a.dir === 'down') y = Math.min(520,y+75);
+  }
+
+  draw();
+
+  setTimeout(
+    next,
+    a.type === 'say' ? 1800 : 650
+  );
+}
+
+document.getElementById('play').onclick = () => {
+
+  if (!run) {
+
+    run = true;
+
+    if (index >= DATA.steps.length) {
+      index = 0;
+    }
+
+    if (DATA.soundConfig.background && !music) {
+      music = sound(DATA.soundConfig.background,true);
+    }
+
+    if (DATA.soundConfig.start) {
+      sound(DATA.soundConfig.start);
+    }
+
+    next();
+  }
+};
+
+document.getElementById('stop').onclick = stop;
+
+draw();
 <\/script>
+
 </body>
 </html>`;
 }
 
-function copyCode(){
- const box=document.getElementById('codeOutput');
- if(!box.value){alert('Generate the game first.');return;}
- box.select();
- if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(box.value)
-   .then(()=>alert('Game code copied!'))
-   .catch(()=>alert('Select and copy the code manually.'));
- }else{
-  try{document.execCommand('copy');alert('Game code copied!');}
-  catch(e){alert('Select and copy the code manually.');}
- }
+function build() {
+
+  parseScene();
+  parseSteps();
+  parseSounds();
+
+  currentDialogue = '';
+  player = {x:480,y:390};
+
+  draw();
+
+  const missing = [];
+
+  $('placement').value
+    .split('\n')
+    .map(x => x.trim())
+    .filter(Boolean)
+    .forEach(line => {
+
+      const m = line.match(
+        /^(.+?)\s*(?:=|:)\s*(background|center|left|right|top-left|top-right|bottom-left|bottom-right)$/i
+      );
+
+      if (m && !fileByName(imageFiles,m[1])) {
+        missing.push(m[1]);
+      }
+    });
+
+  status(
+    `Preview updated. ${scene.length} image(s), ${steps.length} action(s), ${audioFiles.length} sound file(s).` +
+    (missing.length ? ' Missing image: ' + missing.join(', ') : '')
+  );
+
+  $('codeOutput').value = makeExport();
 }
-function downloadCode(){
- if(!generatedCode){alert('Generate your game first.');return;}
- const blob=new Blob([generatedCode],{type:'text/html'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;a.download='my-torvex-game.html';a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-draw();
+
+$('buildBtn').onclick = build;
+
+$('playBtn').onclick = () => {
+
+  if (!$('codeOutput').value) build();
+
+  stopAudio();
+
+  playing = true;
+  stepIndex = 0;
+  currentDialogue = '';
+  player = {x:480,y:390};
+
+  if (soundConfig.background) {
+    playOne(soundConfig.background,true);
+  }
+
+  if (soundConfig.start) {
+    playOne(soundConfig.start);
+  }
+
+  playStep(stepIndex);
+};
+
+$('stopBtn').onclick = () => {
+
+  playing = false;
+
+  clearTimeout(timer);
+  stopAudio();
+
+  status('Preview stopped.');
+};
+
+$('copyBtn').onclick = async () => {
+
+  if (!$('codeOutput').value) build();
+
+  try {
+
+    await navigator.clipboard.writeText(
+      $('codeOutput').value
+    );
+
+    status('Generated game code copied.');
+
+  } catch(e) {
+
+    $('codeOutput').select();
+
+    status('Select the code and copy it manually.');
+  }
+};
+
+$('downloadBtn').onclick = () => {
+
+  if (!$('codeOutput').value) build();
+
+  const blob = new Blob(
+    [$('codeOutput').value],
+    {type:'text/html'}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+
+  a.href = url;
+  a.download = 'torvex-my-game.html';
+
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+  status('Game HTML download started.');
+};
+
+$('volume').oninput = () => {
+
+  activeAudio.forEach(a => {
+    a.volume = Number($('volume').value);
+  });
+};
+
+$('story').addEventListener('input', () => {
+  if (!playing) draw();
+});
+
+build();
+
+})();
 </script>
+
 </body>
 </html>
